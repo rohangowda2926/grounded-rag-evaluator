@@ -2,7 +2,7 @@
 
 A small, original retrieval-augmented question answering prototype for
 operations documents. It has lexical TF-IDF retrieval, optional OpenAI Responses
-generation, citation ID validation, a local HTTP API, and an offline
+generation, citation and verbatim evidence quote validation, a local HTTP API, and an offline
 evaluation. Included documents and policies are **fictional**. No API key is
 needed for retrieval, evaluation, or tests.
 
@@ -61,10 +61,11 @@ synthetic questions. `python -m evaluation.run` reports recall at 1 and 3,
 mean reciprocal rank at 3, and no-evidence abstention rate. These values
 measure only this small authored set and are **not** real-world accuracy.
 
-The model prompt requests JSON with an answer and cited passage IDs.
-`rag.answer` rejects missing or invented citation IDs and abstains when no
-passage meets the score threshold. A valid ID means that passage was retrieved;
-it does **not** prove the answer's claims are supported. The project does not
+The model prompt requests JSON with an answer, cited passage IDs, and one
+short verbatim evidence quote per citation. `rag.answer` rejects missing or
+invented IDs, missing or fabricated quotes, and abstains when no passage meets
+the score threshold. The quote check verifies that a span occurs in the cited
+retrieved passage; it does **not** establish that the answer follows from it. The project does not
 score generated answer faithfulness, perform semantic embedding retrieval,
 or establish resistance to prompt injection. Do not upload confidential
 documents or deploy a private corpus without access controls.
