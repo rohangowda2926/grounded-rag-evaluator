@@ -33,13 +33,24 @@ def test_citation_validation_and_no_evidence():
     def valid(prompt):
         assert "North depot" in prompt
         return json.dumps({"answer": "Before 07:00 in the Shift Ledger.",
-                           "citations": ["north_inspection#1"]})
+                           "citations": ["north_inspection#1"],
+                           "evidence_quotes": [{"citation_id": "north_inspection#1",
+                               "quote": "logged in the Shift Ledger before 07:00"}]})
     result = answer(retriever, question, valid)
     assert result["status"] == "answered"
     assert result["evidence"][0]["document_id"] == "north_inspection"
+    assert result["evidence_quotes"][0]["quote"] == "logged in the Shift Ledger before 07:00"
     bad = answer(retriever, question, lambda _: json.dumps({
         "answer": "A made-up fact", "citations": ["invented#1"]}))
     assert bad["status"] == "abstained"
+    false_quote = answer(retriever, question, lambda _: json.dumps({
+        "answer": "A made-up fact", "citations": ["north_inspection#1"],
+        "evidence_quotes": [{"citation_id": "north_inspection#1",
+                             "quote": "The depot closes at 18:00"}]}))
+    assert false_quote["status"] == "abstained"
+    missing_quote = answer(retriever, question, lambda _: json.dumps({
+        "answer": "Before 07:00", "citations": ["north_inspection#1"]}))
+    assert missing_quote["status"] == "abstained"
     assert answer(retriever, question, lambda _: "not JSON")["status"] == "abstained"
     unrelated = answer(retriever, "What is the chief executive salary?",
                        lambda _: pytest.fail("Generator should not be called"))

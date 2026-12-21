@@ -46,12 +46,15 @@ def test_api_retrieve_and_generation_controls(monkeypatch):
     monkeypatch.setattr(api, "openai_generator", lambda _: json.dumps({
         "answer": "Before 07:00 in the Shift Ledger.",
         "citations": ["north_inspection#1"],
+        "evidence_quotes": [{"citation_id": "north_inspection#1",
+                             "quote": "logged in the Shift Ledger before 07:00"}],
     }))
     result = client.post("/answer", json={"question": "North depot inspections"},
                          headers={"X-API-Key": "local-test-secret"})
     assert result.status_code == 200
     assert result.json()["status"] == "answered"
     assert result.json()["citations"] == ["north_inspection#1"]
+    assert result.json()["evidence_quotes"][0]["citation_id"] == "north_inspection#1"
 
 
 def test_api_rejects_unverified_model_citation(monkeypatch):
