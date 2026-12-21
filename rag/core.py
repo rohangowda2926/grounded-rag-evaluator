@@ -34,6 +34,17 @@ def load_documents(path: str | Path) -> list[dict]:
     return documents
 
 
+def load_corpus(path: str | Path) -> list[dict]:
+    """Accept the sample JSON format or a bounded local text folder."""
+    selected = Path(path)
+    if selected.is_dir():
+        from rag.ingest import load_text_folder
+        return load_text_folder(selected)
+    if selected.suffix.lower() == ".json":
+        return load_documents(selected)
+    raise ValueError("Corpus must be a JSON document list or Markdown/text folder")
+
+
 def chunk_documents(documents: list[dict], size: int = 100, overlap: int = 20) -> list[Passage]:
     if not 0 <= overlap < size:
         raise ValueError("overlap must be smaller than positive chunk size")
