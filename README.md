@@ -2,8 +2,8 @@
 
 A small, original retrieval-augmented question answering prototype for
 operations documents. It has lexical TF-IDF retrieval, optional OpenAI Responses
-generation, citation and verbatim evidence quote validation, a local HTTP API, and an offline
-evaluation. Included documents and policies are **fictional**. No API key is
+generation, citation and verbatim evidence quote validation, a local HTTP
+API, and an offline evaluation. Included documents and policies are **fictional**. No API key is
 needed for retrieval, evaluation, or tests.
 
 ## Try it locally
@@ -65,8 +65,9 @@ The model prompt requests JSON with an answer, cited passage IDs, and one
 short verbatim evidence quote per citation. `rag.answer` rejects missing or
 invented IDs, missing or fabricated quotes, and abstains when no passage meets
 the score threshold. The quote check verifies that a span occurs in the cited
-retrieved passage; it does **not** establish that the answer follows from it. The project does not
-score generated answer faithfulness, perform semantic embedding retrieval,
+retrieved passage; it does **not** establish that the answer follows from it.
+The project does not score generated answer faithfulness, perform semantic
+embedding retrieval,
 or establish resistance to prompt injection. Do not upload confidential
 documents or deploy a private corpus without access controls.
 
