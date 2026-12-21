@@ -14,6 +14,9 @@ def test_retrieval_benchmark():
     result = evaluate()
     assert result["total"] == 8
     assert result["passed"] == result["total"], result["cases"]
+    assert result["recall_at_1"] == 1.0
+    assert result["mrr_at_3"] == 1.0
+    assert result["no_evidence_abstention_rate"] == 1.0
 
 
 def test_chunk_overlap_and_deterministic_ids():
