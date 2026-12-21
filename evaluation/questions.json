@@ -1,0 +1,42 @@
+[
+  {
+    "id": "north",
+    "question": "When are North depot vehicle inspections logged?",
+    "expected_document_id": "north_inspection"
+  },
+  {
+    "id": "south",
+    "question": "Where do technicians record South depot battery voltage?",
+    "expected_document_id": "south_battery"
+  },
+  {
+    "id": "platform",
+    "question": "What happens when platform crowd density reaches amber?",
+    "expected_document_id": "platform_flow"
+  },
+  {
+    "id": "freight",
+    "question": "Who checks alternate path capacity before freight diversion?",
+    "expected_document_id": "freight_route"
+  },
+  {
+    "id": "incident",
+    "question": "How soon is a preliminary incident review drafted?",
+    "expected_document_id": "incident_review"
+  },
+  {
+    "id": "metrics",
+    "question": "When is the weekly aggregate dashboard report published?",
+    "expected_document_id": "weekly_metrics"
+  },
+  {
+    "id": "unknown",
+    "question": "What is the chief executive salary?",
+    "expected_document_id": null
+  },
+  {
+    "id": "unrelated",
+    "question": "Which telescope discovered exoplanet K2-18b?",
+    "expected_document_id": null
+  }
+]

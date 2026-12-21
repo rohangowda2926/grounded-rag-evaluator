@@ -1,0 +1,32 @@
+[
+  {
+    "id": "north_inspection",
+    "title": "North depot inspection schedule",
+    "text": "North depot vehicle inspections are logged in the Shift Ledger before 07:00 each operating day. The duty supervisor checks missing entries at 07:15 and assigns a follow-up inspection. These times are fictional sample policy values."
+  },
+  {
+    "id": "south_battery",
+    "title": "South depot battery checks",
+    "text": "South depot battery checks take place every Tuesday at 09:00. Technicians record voltage and temperature in the Battery Register. A reading below the synthetic threshold of 23 volts is referred to maintenance review."
+  },
+  {
+    "id": "platform_flow",
+    "title": "Platform crowd response",
+    "text": "When platform crowd density reaches the amber band, the station coordinator asks passengers to use the quieter boarding zone. The coordinator records the time and zone in the Platform Flow Log. Staff do not use this sample process to identify individual passengers."
+  },
+  {
+    "id": "freight_route",
+    "title": "Freight diversion procedure",
+    "text": "A blocked freight route is reported to the dispatch desk. The dispatcher checks the alternate path capacity before approving a diversion. A train may not enter the alternate path until dispatch records the route approval in the Diversion Register."
+  },
+  {
+    "id": "incident_review",
+    "title": "Incident review timeline",
+    "text": "The incident owner drafts a preliminary review within 48 hours after a service incident. The operations lead confirms the corrective action owner and target date. The sample timeline is illustrative and not a real railway rule."
+  },
+  {
+    "id": "weekly_metrics",
+    "title": "Weekly service metrics",
+    "text": "The weekly dashboard tracks late departures, missed transfers, and crowd alerts. Analysts publish the aggregate report on Friday at 12:00. Individual passenger records are excluded from this fictional dashboard."
+  }
+]
