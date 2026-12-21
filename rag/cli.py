@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 from rag.answer import answer
-from rag.core import Retriever, load_documents
+from rag.core import Retriever, load_corpus
 
 DEFAULT_DOCS = Path(__file__).resolve().parents[1] / "data" / "sample_docs.json"
 
@@ -33,7 +33,7 @@ def main():
     parser.add_argument("--generate", action="store_true", help="Call the configured OpenAI model")
     parser.add_argument("--top-k", type=int, default=3)
     args = parser.parse_args()
-    retriever = Retriever(load_documents(args.documents))
+    retriever = Retriever(load_corpus(args.documents))
     if args.generate:
         output = answer(retriever, args.question, openai_generator, top_k=args.top_k)
     else:
