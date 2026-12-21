@@ -79,3 +79,16 @@ documents or deploy a private corpus without access controls.
 - `rag/cli.py`, `rag/api.py`: local interfaces and optional model call.
 - `evaluation/`: authored questions and retrieval metrics.
 - `tests/`: behavior checks that need no API key.
+
+## Deploy a public sample API on Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/rohangowda2926/grounded-rag-evaluator)
+
+The `render.yaml` Blueprint creates a free Python web service with `/health` as its
+health check. Once the deploy is live, open `/docs` on its Render URL and try
+`POST /retrieve` with the fictional sample corpus. Retrieval is public in this
+sample configuration. `POST /answer` stays disabled until you configure
+`SERVICE_API_KEY`, `OPENAI_API_KEY`, and `OPENAI_MODEL` as Render environment
+variables; with a service key configured, `/retrieve` also requires the
+`X-API-Key` header. Keep API keys out of Git and avoid confidential documents.
+
